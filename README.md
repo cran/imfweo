@@ -5,11 +5,10 @@
 
 <!-- badges: start -->
 
-<!-- [![CRAN
+[![CRAN
 status](https://www.r-pkg.org/badges/version/imfweo)](https://cran.r-project.org/package=imfweo)
 [![CRAN
-downloads](https://cranlogs.r-pkg.org/badges/imfweo)](https://cran.r-project.org/package=imfweo) -->
-
+downloads](https://cranlogs.r-pkg.org/badges/imfweo)](https://cran.r-project.org/package=imfweo)
 ![R CMD
 Check](https://github.com/teal-insights/r-imfweo/actions/workflows/R-CMD-check.yaml/badge.svg)
 ![Lint](https://github.com/teal-insights/r-imfweo/actions/workflows/lint.yaml/badge.svg)
@@ -20,9 +19,10 @@ MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.or
 <!-- badges: end -->
 
 `imfweo` is an R package to access and analyze the International
-Monetary Fund’s World Economic Outlook (WEO) publications. WEO provides
-comprehensive analysis and forecasts of the global economy and is
-published twice a year - typically in April and October.
+Monetary Fund’s [World Economic
+Outlook](https://www.imf.org/en/publications/weo) (WEO) publications.
+WEO provides comprehensive analysis and forecasts of the global economy
+and is published twice a year - typically in April and October.
 
 The package is designed to work seamlessly with World Bank’s
 International Debt Statistics (IDS) and World Development Indicators
@@ -43,7 +43,8 @@ affiliated with the IMF in any way, except for the use of the WEO data.
 
 ## Installation
 
-You can install `oecdoda` from \[RAN via:
+You can install `imfweo` from
+[CRAN](https://CRAN.R-project.org/package=imfweo) via:
 
 ``` r
 install.packages("imfweo")
@@ -66,37 +67,32 @@ data from the latest World Economic Outlook (WEO) publication:
 library(imfweo)
 
 weo_get()
-#> # A tibble: 353,544 × 7
-#>    entity_name entity_id series_name             units     series_id  year value
-#>    <chr>       <chr>     <chr>                   <chr>     <chr>     <int> <dbl>
-#>  1 World       001       Current account balance U.S. dol… BCA        1980 -56.3
-#>  2 World       001       Current account balance U.S. dol… BCA        1981 -82.2
-#>  3 World       001       Current account balance U.S. dol… BCA        1982 -91.8
-#>  4 World       001       Current account balance U.S. dol… BCA        1983 -76.0
-#>  5 World       001       Current account balance U.S. dol… BCA        1984 -67.9
-#>  6 World       001       Current account balance U.S. dol… BCA        1985 -63.5
-#>  7 World       001       Current account balance U.S. dol… BCA        1986 -66.4
-#>  8 World       001       Current account balance U.S. dol… BCA        1987 -63.5
-#>  9 World       001       Current account balance U.S. dol… BCA        1988 -57.3
-#> 10 World       001       Current account balance U.S. dol… BCA        1989 -83.4
-#> # ℹ 353,534 more rows
+#> # A tibble: 361,733 × 7
+#>    entity_name entity_id series_name                 units series_id  year value
+#>    <chr>       <chr>     <chr>                       <chr> <chr>     <int> <dbl>
+#>  1 World       001       Current account balance (c… US d… BCA        1980 -56.3
+#>  2 World       001       Current account balance (c… US d… BCA        1981 -82.3
+#>  3 World       001       Current account balance (c… US d… BCA        1982 -91.9
+#>  4 World       001       Current account balance (c… US d… BCA        1983 -76.7
+#>  5 World       001       Current account balance (c… US d… BCA        1984 -68.7
+#>  6 World       001       Current account balance (c… US d… BCA        1985 -64.3
+#>  7 World       001       Current account balance (c… US d… BCA        1986 -67.4
+#>  8 World       001       Current account balance (c… US d… BCA        1987 -64.8
+#>  9 World       001       Current account balance (c… US d… BCA        1988 -58.7
+#> 10 World       001       Current account balance (c… US d… BCA        1989 -84.7
+#> # ℹ 361,723 more rows
 ```
 
 Note: On the first run of each R session, the function may take a few
-seconds to execute as the package checks which WEO publication is
-currently the latest. This information is put into a cache, which is
-reset whenever your session restarts.
+seconds to execute as the full publication is downloaded. The data is
+put into a cache, which is reset whenever your session restarts.
 
-To explicitly retrieve the most recent publication metadata, use:
-
-``` r
-weo_get_latest_publication()
-#> $year
-#> [1] 2025
-#> 
-#> $release
-#> [1] "Spring"
-```
+The set of known publications is maintained as a lookup table inside the
+package. Since the WEO database moved to the IMF Data portal with the
+October 2025 release, each vintage sits behind an opaque per-vintage
+identifier that cannot be derived from the year and release, so the
+latest publication can no longer be detected online. A new release
+becomes available after a package update.
 
 To fetch data from a specific publication, or to filter by country,
 indicator, or time range, you can use the available parameters:
@@ -110,20 +106,27 @@ weo_get(
   year = 2023,
   release = "Spring"
 )
-#> # A tibble: 792 × 7
-#>    entity_name    entity_id series_name             units series_id  year  value
-#>    <chr>          <chr>     <chr>                   <chr> <chr>     <int>  <dbl>
-#>  1 Germany        DEU       Current account balance U.S.… BCA        2015  288. 
-#>  2 Germany        DEU       Current account balance U.S.… BCA        2016  299. 
-#>  3 Germany        DEU       Current account balance U.S.… BCA        2017  289. 
-#>  4 Germany        DEU       Current account balance U.S.… BCA        2018  316. 
-#>  5 Germany        DEU       Current account balance U.S.… BCA        2019  318. 
-#>  6 Germany        DEU       Current account balance U.S.… BCA        2020  274. 
-#>  7 United Kingdom GBR       Current account balance U.S.… BCA        2015 -149. 
-#>  8 United Kingdom GBR       Current account balance U.S.… BCA        2016 -149. 
-#>  9 United Kingdom GBR       Current account balance U.S.… BCA        2017  -96.9
-#> 10 United Kingdom GBR       Current account balance U.S.… BCA        2018 -117. 
-#> # ℹ 782 more rows
+#> # A tibble: 18 × 7
+#>    entity_name    entity_id series_name            units series_id  year   value
+#>    <chr>          <chr>     <chr>                  <chr> <chr>     <int>   <dbl>
+#>  1 Germany        DEU       Gross domestic produc… Perc… NGDP_RPCH  2015   1.49 
+#>  2 Germany        DEU       Gross domestic produc… Perc… NGDP_RPCH  2016   2.23 
+#>  3 Germany        DEU       Gross domestic produc… Perc… NGDP_RPCH  2017   2.68 
+#>  4 Germany        DEU       Gross domestic produc… Perc… NGDP_RPCH  2018   0.984
+#>  5 Germany        DEU       Gross domestic produc… Perc… NGDP_RPCH  2019   1.05 
+#>  6 Germany        DEU       Gross domestic produc… Perc… NGDP_RPCH  2020  -3.69 
+#>  7 United Kingdom GBR       Gross domestic produc… Perc… NGDP_RPCH  2015   2.39 
+#>  8 United Kingdom GBR       Gross domestic produc… Perc… NGDP_RPCH  2016   2.16 
+#>  9 United Kingdom GBR       Gross domestic produc… Perc… NGDP_RPCH  2017   2.44 
+#> 10 United Kingdom GBR       Gross domestic produc… Perc… NGDP_RPCH  2018   1.70 
+#> 11 United Kingdom GBR       Gross domestic produc… Perc… NGDP_RPCH  2019   1.60 
+#> 12 United Kingdom GBR       Gross domestic produc… Perc… NGDP_RPCH  2020 -11.0  
+#> 13 United States  USA       Gross domestic produc… Perc… NGDP_RPCH  2015   2.71 
+#> 14 United States  USA       Gross domestic produc… Perc… NGDP_RPCH  2016   1.67 
+#> 15 United States  USA       Gross domestic produc… Perc… NGDP_RPCH  2017   2.24 
+#> 16 United States  USA       Gross domestic produc… Perc… NGDP_RPCH  2018   2.94 
+#> 17 United States  USA       Gross domestic produc… Perc… NGDP_RPCH  2019   2.30 
+#> 18 United States  USA       Gross domestic produc… Perc… NGDP_RPCH  2020  -2.77
 ```
 
 Even when filtering, the full dataset for the selected publication must
@@ -133,7 +136,7 @@ To explore available publications:
 
 ``` r
 weo_list_publications()
-#> # A tibble: 37 × 3
+#> # A tibble: 39 × 3
 #>     year release month  
 #>    <int> <chr>   <chr>  
 #>  1  2007 Spring  April  
@@ -146,7 +149,7 @@ weo_list_publications()
 #>  8  2010 Fall    October
 #>  9  2011 Spring  April  
 #> 10  2011 Fall    October
-#> # ℹ 27 more rows
+#> # ℹ 29 more rows
 ```
 
 To list the available entities (countries or country groups) for the
@@ -154,40 +157,40 @@ latest publication:
 
 ``` r
 weo_get_entities()
-#> # A tibble: 209 × 2
-#>    entity_id entity_name        
-#>    <chr>     <chr>              
-#>  1 510       ASEAN-5            
-#>  2 110       Advanced economies 
-#>  3 AFG       Afghanistan        
-#>  4 ALB       Albania            
-#>  5 DZA       Algeria            
-#>  6 AND       Andorra            
-#>  7 AGO       Angola             
-#>  8 ATG       Antigua and Barbuda
-#>  9 ARG       Argentina          
-#> 10 ARM       Armenia            
-#> # ℹ 199 more rows
+#> # A tibble: 210 × 2
+#>    entity_id entity_name                     
+#>    <chr>     <chr>                           
+#>  1 510       ASEAN-5                         
+#>  2 110       Advanced Economies              
+#>  3 AFG       Afghanistan, Islamic Republic of
+#>  4 ALB       Albania                         
+#>  5 DZA       Algeria                         
+#>  6 AND       Andorra, Principality of        
+#>  7 AGO       Angola                          
+#>  8 ATG       Antigua and Barbuda             
+#>  9 ARG       Argentina                       
+#> 10 ARM       Armenia, Republic of            
+#> # ℹ 200 more rows
 ```
 
 To list the available data series:
 
 ``` r
 weo_get_series()
-#> # A tibble: 150 × 3
-#>    series_id series_name                   units         
-#>    <chr>     <chr>                         <chr>         
-#>  1 BCA       Current account balance       U.S. dollars  
-#>  2 BCA_NGDPD Current account balance       Percent of GDP
-#>  3 BF        Financial account balance     U.S. dollars  
-#>  4 BFD       Direct investment, net        U.S. dollars  
-#>  5 BFF       Financial derivatives, net    U.S. dollars  
-#>  6 BFO       Other investment, net         U.S. dollars  
-#>  7 BFP       Portfolio investment, net     U.S. dollars  
-#>  8 BFRA      Change in reserves            U.S. dollars  
-#>  9 BM        Imports of goods and services U.S. dollars  
-#> 10 BX        Exports of goods and services U.S. dollars  
-#> # ℹ 140 more rows
+#> # A tibble: 145 × 3
+#>    series_id series_name                                                   units
+#>    <chr>     <chr>                                                         <chr>
+#>  1 BCA       Current account balance (credit less debit), US dollar        US d…
+#>  2 BCA_NGDPD Current account balance (credit less debit), Percent of GDP   Perc…
+#>  3 BF        Financial account balance (assets less liabilities), US doll… US d…
+#>  4 BFD       Direct investment, Net (assets minus liabilities), US dollar  US d…
+#>  5 BFF       Financial derivatives and employee stock options, Net (asset… US d…
+#>  6 BFO       Other investment, Net (assets minus liabilities), US dollar   US d…
+#>  7 BFP       Portfolio investment, Net (assets minus liabilities), US dol… US d…
+#>  8 BFRA      Change in reserve assets, Net (assets minus liabilities), US… US d…
+#>  9 BM        Imports of goods and services, US dollar                      US d…
+#> 10 BX        Exports of goods and services, US dollar                      US d…
+#> # ℹ 135 more rows
 ```
 
 ## Contributing
